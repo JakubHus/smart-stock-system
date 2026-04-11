@@ -33,3 +33,12 @@ class StockAlert:
 
     def send_notification(self):
         return f'Amount of {self.product.name} is lower than {self.threshold}, date: {self.triggered_at}'
+
+
+class Customer:
+    def __init__(self, name, surname, sex, phone_number, address):
+        self.name = name
+        self.surname = surname
+        self.sex = sex
+        self.phone_number = phone_number
+        self.address = address
