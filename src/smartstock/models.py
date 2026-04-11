@@ -25,6 +25,14 @@ class Warehouse:
                 low.append(product)
         return low
 
+    def remove_product(self, product, amount):
+        if product in self.products:
+            if self.products[product] < amount:
+                return f"Error, we don't have enough pieces of the product in stock"
+            else:
+                self.products[product] -= amount
+        else:
+            return f"Error, in this warehouse product {product} doesn't exists"
 class StockAlert:
     def __init__(self, product, threshold):
         self.triggered_at = datetime.now()
