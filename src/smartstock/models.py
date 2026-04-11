@@ -1,3 +1,5 @@
+from datetime import datetime
+
 class Product:
     def __init__(self, id, category, name, price):
         self.id = id
@@ -22,3 +24,12 @@ class Warehouse:
             if product.is_low(amount):
                 low.append(product)
         return low
+
+class StockAlert:
+    def __init__(self, product, threshold):
+        self.triggered_at = datetime.now()
+        self.product = product
+        self.threshold = threshold
+
+    def send_notification(self):
+        return f'Amount of {self.product.name} is lower than {self.threshold}, date: {self.triggered_at}'
