@@ -17,7 +17,10 @@ class Warehouse:
         self.products = {}
 
     def add_product(self, product, amount):
-        self.products[product] = amount
+        if product in self.products:
+            self.products[product] += amount
+        else:
+            self.products[product] = amount
     def get_stock_report(self):
         low = list()
         for product, amount in self.products.items():
@@ -69,3 +72,9 @@ class Order:
     def update_status(self, status):
         self.status = status
         return status
+
+    def add_product(self, product, amount):
+        if product in self.products:
+            self.products[product] += amount
+        else:
+            self.products[product] = amount
