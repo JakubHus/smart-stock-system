@@ -1,12 +1,24 @@
-
-
 class Product:
-    def __init__(self, id, category, name, price, amount):
+    def __init__(self, id, category, name, price):
         self.id = id
         self.category = category
         self.name = name
         self.price = price
-        self.amount = amount
 
-    def is_low(self, border=10):
-       return self.amount < border
+    def is_low(self, current_amount, border=10):
+       return current_amount < border
+
+class Warehouse:
+    def __init__(self, name, location):
+        self.name = name
+        self.location = location
+        self.products = {}
+
+    def add_product(self, product, amount):
+        self.products[product] = amount
+    def get_stock_report(self):
+        low = list()
+        for product, amount in self.products.items():
+            if product.is_low(amount):
+                low.append(product)
+        return low
