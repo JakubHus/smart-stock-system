@@ -42,3 +42,22 @@ class Customer:
         self.sex = sex
         self.phone_number = phone_number
         self.address = address
+
+class Order:
+    def __init__(self, customer, status = 'pending'):
+        self.customer = customer
+        self.status = status
+        self.products = {}
+        self.date = datetime.now()
+
+    def calculate_total(self):
+        total = 0
+
+        for product, amount in self.products.items():
+            total += product.price * amount
+
+        return total
+
+    def update_status(self, status):
+        self.status = status
+        return status
