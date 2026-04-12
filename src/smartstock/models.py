@@ -81,3 +81,16 @@ class Order:
             self.products[product.id] = (product, amount + prev_amount)
         else:
             self.products[product.id] = (product, amount)
+
+    def remove_product(self, product, amount):
+        if product.id in self.products:
+            prev_amount = self.products[product.id][1]
+            if prev_amount < amount:
+                return f"Error, You didn't add that amount of product to the order"
+            elif prev_amount - amount == 0:
+                del self.products[product.id]
+            else:
+                prev_amount = self.products[product.id][1]
+                self.products[product.id] = (product, prev_amount - amount)
+        else:
+            return f"Error, in this warehouse product {product} doesn't exists"
