@@ -31,13 +31,17 @@ class Warehouse:
 
     def remove_product(self, product, amount):
         if product.id in self.products:
-            if self.products[product.id][1] < amount:
+            prev_amount = self.products[product.id][1]
+            if prev_amount < amount:
                 return f"Error, we don't have enough pieces of the product in stock"
+            elif prev_amount - amount == 0:
+                del self.products[product.id]
             else:
                 prev_amount = self.products[product.id][1]
                 self.products[product.id] = (product, prev_amount - amount)
         else:
             return f"Error, in this warehouse product {product} doesn't exists"
+
 class StockAlert:
     def __init__(self, product, threshold):
         self.triggered_at = datetime.now()
@@ -93,4 +97,4 @@ class Order:
                 prev_amount = self.products[product.id][1]
                 self.products[product.id] = (product, prev_amount - amount)
         else:
-            return f"Error, in this warehouse product {product} doesn't exists"
+            return f"Error,the product {product} has not been added to this order before"
