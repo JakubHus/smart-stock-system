@@ -17,23 +17,25 @@ class Warehouse:
         self.products = {}
 
     def add_product(self, product, amount):
-        if product in self.products:
-            self.products[product] += amount
+        if product.id in self.products:
+            prev_amount = self.products[product.id][1]
+            self.products[product.id] = (product, amount + prev_amount)
         else:
-            self.products[product] = amount
+            self.products[product.id] = (product, amount)
     def get_stock_report(self):
         low = list()
-        for product, amount in self.products.items():
+        for id, (product, amount) in self.products.items():
             if product.is_low(amount):
                 low.append(product)
         return low
 
     def remove_product(self, product, amount):
-        if product in self.products:
-            if self.products[product] < amount:
+        if product.id in self.products:
+            if self.products[product.id][1] < amount:
                 return f"Error, we don't have enough pieces of the product in stock"
             else:
-                self.products[product] -= amount
+                prev_amount = self.products[product.id][1]
+                self.products[product.id] = (product, prev_amount - amount)
         else:
             return f"Error, in this warehouse product {product} doesn't exists"
 class StockAlert:
@@ -64,7 +66,7 @@ class Order:
     def calculate_total(self):
         total = 0
 
-        for product, amount in self.products.items():
+        for id, (product, amount) in self.products.items():
             total += product.price * amount
 
         return total
@@ -74,7 +76,8 @@ class Order:
         return status
 
     def add_product(self, product, amount):
-        if product in self.products:
-            self.products[product] += amount
+        if product.id in self.products:
+            prev_amount = self.products[product.id][1]
+            self.products[product.id] = (product, amount + prev_amount)
         else:
-            self.products[product] = amount
+            self.products[product.id] = (product, amount)
